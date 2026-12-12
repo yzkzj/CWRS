@@ -3,30 +3,40 @@
 }
 
 <main>
-  <section class="hero">
-    <h2>Find the right workshop without driving around</h2>
-    <p>Compare services, prices and repair times in one place, and see which workshops have the parts you need.</p>
+  <section class="home-hero">
+    <p class="home-eyebrow">CAR WORKSHOP AND REPAIR SERVICES</p>
+    <h1>Find the right workshop<br />without driving around</h1>
+    <p class="home-intro">Compare services, prices and repair times in one place, and see which workshops have the parts you need.</p>
+    <div class="home-actions">
+      <a class="btn" asp-controller="Workshops" asp-action="Index">Explore services</a>
+      <a class="btn btn-light" asp-controller="Home" asp-action="Privacy">Learn about CWRS</a>
+    </div>
   </section>
 
-  <section class="cards">
-    <article class="card">
-      <h3>Compare prices</h3>
-      <p>See what each workshop charges for the service you need before you go.</p>
+  <section class="home-cards" aria-label="CWRS features">
+    <article>
+      <span>01</span>
+      <h2>Compare prices</h2>
+      <p>See what each workshop charges for the service you need before you visit.</p>
     </article>
-    <article class="card">
-      <h3>Know the time</h3>
+    <article>
+      <span>02</span>
+      <h2>Know the time</h2>
       <p>Check how long the service takes so you can plan your day.</p>
     </article>
-    <article class="card">
-      <h3>Parts availability</h3>
+    <article>
+      <span>03</span>
+      <h2>Parts availability</h2>
       <p>Find out whether the workshop already has the parts for your car.</p>
     </article>
-    <article class="card">
-      <h3>Maintenance history</h3>
-      <p>Keep a record of past services and get reminders for periodic maintenance.</p>
+    <article>
+      <span>04</span>
+      <h2>Maintenance history</h2>
+      <p>Keep a record of past services and plan for future maintenance.</p>
     </article>
-    <article class="card">
-      <h3>Workshop ratings</h3>
+    <article>
+      <span>05</span>
+      <h2>Workshop ratings</h2>
       <p>Read ratings from other drivers and choose with confidence.</p>
     </article>
   </section>

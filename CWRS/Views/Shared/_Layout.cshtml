@@ -11,7 +11,8 @@
         <h1>Car Workshop and Repair Services</h1>
     </header>
     <nav class="site-nav" aria-label="Main navigation">
-        <a class="site-link" asp-controller="Home" asp-action="Index">Home</a>
+        <a class="site-link" asp-controller="Home" asp-action="Index"
+           aria-current="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" && ViewContext.RouteData.Values["action"]?.ToString() == "Index" ? "page" : null)">Home</a>
         <a class="site-link" asp-controller="Home" asp-action="Privacy"
            aria-current="@(ViewContext.RouteData.Values["action"]?.ToString() == "Privacy" ? "page" : null)">About Us</a>
         <a class="site-link" asp-controller="Workshops" asp-action="Index"
