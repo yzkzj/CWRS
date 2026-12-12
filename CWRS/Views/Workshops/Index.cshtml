@@ -1,66 +1,49 @@
-@model IEnumerable<CWRS.Models.Workshop>
-
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Our Services";
 }
 
-<h1>Index</h1>
+<main class="services-page">
+    <section class="services-heading">
+        <h1>Our Services</h1>
+        <p>Explore workshop services, compare your options, and choose the next step that<br />works for you.</p>
+    </section>
 
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
-<form asp-action="Index" method="get">
-    <input type="text" name="searchString" value="@(ViewData["CurrentFilter"])" />
-    <input type="submit" value="Search" />
-    <a asp-action="Index">Reset</a>
-</form>
-@if (ViewData["SessionSearchString"] is string sessionSearchString)
-{
-    <p>Session search: @sessionSearchString</p>
-}
-@if (ViewData["CookieSearchString"] is string cookieSearchString)
-{
-    <p>Cookie search: @cookieSearchString</p>
-}
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Name)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Location)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Description)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Phone)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.Name)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Location)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Description)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Phone)
-            </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
-            </td>
-        </tr>
-}
-    </tbody>
-</table>
+    <section class="services-grid" aria-label="Available workshop services">
+        <article class="service-card">
+            <span class="service-number">01</span>
+            <h2>Find a workshop</h2>
+            <p>Compare local workshops by service price, estimated repair time, parts availability, and customer rating.</p>
+            <a class="service-card-link" asp-controller="Workshops" asp-action="Create">Compare workshops</a>
+        </article>
+        <article class="service-card">
+            <span class="service-number">02</span>
+            <h2>Maintenance &amp; repair</h2>
+            <p>A dedicated maintenance and repair service page is planned! For now, you can select a repair type while comparing workshops.</p>
+            <span class="service-coming-soon">Coming soon</span>
+        </article>
+        <article class="service-card">
+            <span class="service-number">03</span>
+            <h2>Request a quote</h2>
+            <p>Share your vehicle and service details to prepare a quote request for your chosen workshop.</p>
+            <a class="service-card-link" asp-controller="Workshops" asp-action="Create">Request a quote</a>
+        </article>
+        <article class="service-card">
+            <span class="service-number">04</span>
+            <h2>Book an appointment</h2>
+            <p>Choose a workshop, pick a date and an available time slot, and reserve your visit.</p>
+            <a class="service-card-link" asp-controller="Workshops" asp-action="Create">Book an appointment</a>
+        </article>
+        <article class="service-card">
+            <span class="service-number">05</span>
+            <h2>Track your vehicle</h2>
+            <p>Vehicle repair status tracking is planned but is not available yet.</p>
+            <span class="service-coming-soon">Coming soon</span>
+        </article>
+        <article class="service-card">
+            <span class="service-number">06</span>
+            <h2>My vehicle</h2>
+            <p>A vehicle profile and maintenance history are planned for a future update.</p>
+            <span class="service-coming-soon">Coming soon</span>
+        </article>
+    </section>
+</main>

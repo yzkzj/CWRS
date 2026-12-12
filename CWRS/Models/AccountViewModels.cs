@@ -17,7 +17,7 @@ public class SignupViewModel
 {
     [Required]
     [StringLength(100)]
-    [Display(Name = "Name")]
+    [Display(Name = "Full name")]
     public string Name { get; set; } = string.Empty;
 
     [Required]

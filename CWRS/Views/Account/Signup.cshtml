@@ -4,16 +4,21 @@
     ViewData["Title"] = "Sign Up";
 }
 
-<main class="auth-main auth-split">
+<main class="auth-main auth-split signup-auth">
     <section class="auth-brand">
-        <p class="eyebrow">Car Workshop and Repair Services</p>
-        <h2>Join our community</h2>
-        <p>Use this demo form to try the account registration page experience.</p>
+        <img class="brand-logo" src="~/images/cwrs-brand-auth.png" alt="CWRS Car Workshop and Repair Services" />
+        <p class="eyebrow">GET STARTED</p>
+        <h2>Make car care<br />simpler.</h2>
+        <p>Create an account to get started with comparing services and contacting workshops.</p>
+        <ul class="auth-highlights">
+            <li>See service options in one place</li>
+            <li>Compare prices and estimated times</li>
+            <li>Prepare quote requests for workshops</li>
+        </ul>
     </section>
     <section class="auth-card">
-        <p class="eyebrow">Create an account</p>
-        <h2 class="page-title">Sign Up</h2>
-        <p class="page-intro">Enter your details to submit the form.</p>
+        <h2 class="page-title">Sign up</h2>
+        <p class="page-intro">It only takes a moment to get started.</p>
         @if (TempData["FormMessage"] is string message)
         {
             <p class="form-notice" role="status">@message</p>
@@ -38,13 +43,14 @@
                 <label asp-for="Password"></label>
                 <input asp-for="Password" autocomplete="new-password" />
                 <span asp-validation-for="Password" class="field-hint"></span>
+                <small class="password-hint">Use at least 8 characters</small>
             </div>
             <div class="field">
                 <label asp-for="ConfirmPassword"></label>
                 <input asp-for="ConfirmPassword" autocomplete="new-password" />
                 <span asp-validation-for="ConfirmPassword" class="field-hint"></span>
             </div>
-            <button type="submit" class="btn auth-submit">Sign Up</button>
+            <button type="submit" class="btn auth-submit">Create account</button>
         </form>
         <p class="auth-switch">Already registered? <a asp-action="Login">Login</a></p>
         <p class="demo-note">This demo does not create accounts or store passwords. Only your name is kept in the current session.</p>

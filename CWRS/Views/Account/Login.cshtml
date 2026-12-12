@@ -6,14 +6,19 @@
 
 <main class="auth-main auth-split">
     <section class="auth-brand">
-        <p class="eyebrow">Car Workshop and Repair Services</p>
-        <h2>Welcome back</h2>
-        <p>Use this demo form to try the account page experience.</p>
+        <img class="brand-logo" src="~/images/cwrs-brand-auth.png" alt="CWRS Car Workshop and Repair Services" />
+        <p class="eyebrow">WELCOME BACK</p>
+        <h2>Good to see you<br />again.</h2>
+        <p>Find workshop services and keep your car-care plans moving</p>
+        <ul class="auth-highlights">
+            <li>Compare workshop options</li>
+            <li>Review service details</li>
+            <li>Request a quote when you're ready</li>
+        </ul>
     </section>
     <section class="auth-card">
-        <p class="eyebrow">Account access</p>
         <h2 class="page-title">Login</h2>
-        <p class="page-intro">Enter your email and password to submit the form.</p>
+        <p class="page-intro">Enter your details to continue.</p>
         @if (TempData["FormMessage"] is string message)
         {
             <p class="form-notice" role="status">@message</p>

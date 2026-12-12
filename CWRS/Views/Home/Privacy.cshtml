@@ -1,6 +1,31 @@
 ﻿@{
-    ViewData["Title"] = "Privacy Policy";
+    ViewData["Title"] = "About Us";
 }
-<h1>@ViewData["Title"]</h1>
 
-<p>Use this page to detail your site's privacy policy.</p>
+<main class="about-page">
+    <section class="about-hero">
+        <h1>Car care, made easier to compare</h1>
+        <p>We help drivers explore workshop options, compare service details, and make more informed decisions about vehicle care. Our aim is to make the search feel clearer, so you can focus on the work your car needs that matters to you.</p>
+    </section>
+
+    <section class="about-grid" aria-label="About CWRS">
+        <article class="about-card">
+            <h2>Our purpose</h2>
+            <p>Finding the right repair service can take time, especially when information is spread across different places. We bring key workshop details together so you can get a clearer starting point for your search.</p>
+        </article>
+        <article class="about-card">
+            <h2>How it works</h2>
+            <p>Choose the service you need, then review the available workshop details, sample prices, and estimated times. When you are ready, the quote form can help you prepare the information to share with a workshop.</p>
+        </article>
+        <article class="about-card">
+            <h2>Clear information</h2>
+            <p>Every driver has different priorities. Compare service options, estimated repair times, and parts availability to help decide which workshop may suit your needs.</p>
+        </article>
+    </section>
+
+    <section class="about-cta">
+        <h2>Ready to find a workshop?</h2>
+        <p>Take a look at the workshop listings, compare the service details, and see what may work best for your car.</p>
+        <a class="btn" asp-controller="Workshops" asp-action="Index">Find a Workshop</a>
+    </section>
+</main>

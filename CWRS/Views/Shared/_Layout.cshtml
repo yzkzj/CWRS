@@ -6,25 +6,32 @@
     <title>@ViewData["Title"] | Car Workshop and Repair Services</title>
     <link rel="stylesheet" href="~/css/style.css" asp-append-version="true" />
 </head>
-<body>
+<body class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Account" ? "account-page" : null)">
     <header>
         <h1>Car Workshop and Repair Services</h1>
     </header>
     <nav class="site-nav" aria-label="Main navigation">
         <a class="site-link" asp-controller="Home" asp-action="Index">Home</a>
-        <a class="site-link" asp-controller="Home" asp-action="Privacy">About Us</a>
-        <a class="site-link" asp-controller="Workshops" asp-action="Index">Workshops</a>
-        <a class="site-link" asp-controller="Account" asp-action="Login">Login</a>
-        <a class="site-link" asp-controller="Account" asp-action="Signup">Sign Up</a>
+        <a class="site-link" asp-controller="Home" asp-action="Privacy"
+           aria-current="@(ViewContext.RouteData.Values["action"]?.ToString() == "Privacy" ? "page" : null)">About Us</a>
+        <a class="site-link" asp-controller="Workshops" asp-action="Index"
+           aria-current="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Workshops" ? "page" : null)">Services</a>
+        <a class="site-link" asp-controller="Account" asp-action="Login"
+           aria-current="@(ViewContext.RouteData.Values["action"]?.ToString() == "Login" ? "page" : null)">Login</a>
+        <a class="site-link" asp-controller="Account" asp-action="Signup"
+           aria-current="@(ViewContext.RouteData.Values["action"]?.ToString() == "Signup" ? "page" : null)">Sign Up</a>
     </nav>
 
     @RenderBody()
 
-    <div class="workshop">
-        <a asp-controller="Home" asp-action="Privacy" aria-label="About Us">
-            <img class="workshop-logo" src="~/images/cwrs-brand.png" alt="CWRS car workshop services" />
-        </a>
-    </div>
+    @if (ViewContext.RouteData.Values["controller"]?.ToString() != "Account")
+    {
+        <div class="workshop">
+            <a asp-controller="Home" asp-action="Privacy" aria-label="About Us">
+                <img class="workshop-logo" src="~/images/cwrs-brand.png" alt="CWRS car workshop services" />
+            </a>
+        </div>
+    }
 
     <script src="~/js/validation.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
