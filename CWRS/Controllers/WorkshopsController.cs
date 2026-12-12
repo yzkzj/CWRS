@@ -43,6 +43,24 @@ namespace CWRS.Controllers
             return View(await workshops.ToListAsync());
         }
 
+        [HttpGet]
+        public IActionResult Find()
+        {
+            return View();
+        }
+
+        [HttpGet]
+        public IActionResult Quote()
+        {
+            return View();
+        }
+
+        [HttpGet]
+        public IActionResult Appointment()
+        {
+            return View();
+        }
+
         // GET: Workshops/Details/5
         public async Task<IActionResult> Details(int? id)
         {

@@ -1,0 +1,59 @@
+@{
+    ViewData["Title"] = "Book an Appointment";
+}
+
+<main class="management-page appointment-page">
+    <a class="back-link" asp-action="Index"><span aria-hidden="true">&larr;</span> Back to Services</a>
+    <section class="management-heading">
+        <h1>Book an Appointment</h1>
+        <span>Choose a workshop, pick a date and an available time slot, and reserve your visit.</span>
+    </section>
+    <p class="demo-note">Demo only: appointments are not sent or saved. Workshops are closed on Fridays.</p>
+
+    <form class="management-panel" id="appointmentForm" novalidate>
+        <div class="quote-grid">
+            <div class="field"><label for="name">Full name</label><input id="name" autocomplete="name" /><small class="field-error"></small></div>
+            <div class="field"><label for="phone">Phone number</label><input id="phone" type="tel" autocomplete="tel" placeholder="e.g. 0501234567" /><small class="field-error"></small></div>
+            <div class="field"><label for="make">Car make</label><input id="make" placeholder="e.g. Toyota" /><small class="field-error"></small></div>
+            <div class="field"><label for="model">Model</label><input id="model" placeholder="e.g. Camry" /><small class="field-error"></small></div>
+            <div class="field"><label for="year">Year</label><input id="year" type="number" placeholder="e.g. 2019" /><small class="field-error"></small></div>
+            <div class="field">
+                <label for="service">Service needed</label>
+                <select id="service">
+                    <option value="">Choose a service</option>
+                    <option value="oil">Oil change</option><option value="brakes">Brake service</option>
+                    <option value="tires">Tire replacement</option><option value="ac">A/C repair</option>
+                    <option value="battery">Battery replacement</option><option value="inspection">General inspection</option>
+                </select>
+                <small class="field-hint" id="durationHint"></small><small class="field-error"></small>
+            </div>
+            <div class="field">
+                <label for="workshop">Workshop</label>
+                <select id="workshop">
+                    <option value="">Choose a workshop</option>
+                    <option>Al-Amal Auto Care</option><option>Red Sea Garage</option>
+                    <option>Gulf Motors Service</option><option>Quick Fix Workshop</option>
+                    <option>Al-Naeem Auto Center</option>
+                </select>
+                <small class="field-error"></small>
+            </div>
+            <div class="field"><label for="date">Preferred date</label><input id="date" type="date" /><small class="field-error"></small></div>
+            <div class="field">
+                <label for="time">Time slot</label>
+                <select id="time" disabled><option value="">Choose a time</option></select>
+                <small class="field-hint" id="slotHint">Select a workshop and a date to see available times.</small>
+                <small class="field-error"></small>
+            </div>
+            <div class="field full"><label for="details">Notes (optional)</label><textarea id="details" placeholder="For example: please check the brakes too."></textarea></div>
+        </div>
+        <div class="management-actions">
+            <button type="submit" class="btn">Confirm appointment</button>
+            <button type="reset" class="btn btn-light">Clear form</button>
+        </div>
+        <div class="notice" id="summary" role="status"></div>
+    </form>
+</main>
+
+@section Scripts {
+    <script src="~/js/appointment.js" asp-append-version="true"></script>
+}

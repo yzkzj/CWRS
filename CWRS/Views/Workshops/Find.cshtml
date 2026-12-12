@@ -1,0 +1,71 @@
+@{
+    ViewData["Title"] = "Find a Workshop";
+}
+
+<main class="find-workshop-page">
+    <a class="back-link" asp-action="Index"><span aria-hidden="true">&larr;</span> Back to Services</a>
+    <section class="find-heading">
+        <h1>Find a Workshop</h1>
+        <p>Choose the service you need and compare price, repair time and parts availability across workshops.</p>
+    </section>
+
+    <section class="find-filter-panel" aria-label="Workshop filters">
+        <div class="field search-field">
+            <label for="search">Workshop name or area</label>
+            <input id="search" type="search" placeholder="e.g. Quick Fix or Al-Safa" autocomplete="off" />
+        </div>
+        <div class="field">
+            <label for="service">Service</label>
+            <select id="service">
+                <option value="oil">Oil change</option>
+                <option value="brakes">Brake service</option>
+                <option value="tires">Tire replacement</option>
+                <option value="ac">A/C repair</option>
+                <option value="battery">Battery replacement</option>
+                <option value="inspection">General inspection</option>
+            </select>
+        </div>
+        <div class="field">
+            <label for="area">Area</label>
+            <select id="area">
+                <option value="">All areas</option>
+                <option>Al-Rawdah</option>
+                <option>Al-Safa</option>
+                <option>Al-Hamra</option>
+                <option>Al-Salamah</option>
+                <option>Al-Naeem</option>
+            </select>
+        </div>
+        <div class="field">
+            <label for="sort">Sort by</label>
+            <select id="sort">
+                <option value="price">Lowest price</option>
+                <option value="time">Shortest repair time</option>
+                <option value="rating">Highest rating</option>
+            </select>
+        </div>
+        <label class="parts-filter" for="partsOnly">
+            <input type="checkbox" id="partsOnly" />
+            Only workshops with parts in stock
+        </label>
+    </section>
+
+    <div class="results-bar">
+        <span id="count" aria-live="polite"></span>
+    </div>
+
+    <section class="comparison-panel" id="comparisonPanel" aria-labelledby="comparisonTitle" hidden>
+        <div class="comparison-heading">
+            <h2 id="comparisonTitle">Workshop comparison</h2>
+            <button class="btn btn-light" id="clearComparison" type="button">Clear selection</button>
+        </div>
+        <p class="comparison-status" id="comparisonStatus" aria-live="polite"></p>
+        <div class="comparison-table-wrap" id="comparisonTable"></div>
+    </section>
+
+    <section class="workshop-list" id="list" aria-live="polite"></section>
+</main>
+
+@section Scripts {
+    <script src="~/js/find-workshop.js" asp-append-version="true"></script>
+}
