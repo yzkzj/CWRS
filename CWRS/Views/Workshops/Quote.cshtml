@@ -1,3 +1,5 @@
+@model CWRS.Models.QuoteRequestViewModel
+
 @{
     ViewData["Title"] = "Request a Quote";
 }
@@ -8,18 +10,39 @@
         <h1>Request a Quote</h1>
         <span>Tell us about your car and the service you need to prepare a quote request.</span>
     </section>
-    <p class="demo-note">Demo only: quote requests are not sent or saved.</p>
+    <p class="demo-note">The server validates your details and prepares a preview. This demo does not send or save requests.</p>
 
-    <form class="management-panel quote-form" id="quoteForm" novalidate>
+    <form asp-action="Quote" method="post" class="management-panel quote-form" novalidate>
+        <div asp-validation-summary="ModelOnly" class="form-notice" role="alert"></div>
         <div class="quote-grid">
-            <div class="field"><label for="name">Full name</label><input id="name" type="text" autocomplete="name" /><small class="field-error"></small></div>
-            <div class="field"><label for="phone">Phone number</label><input id="phone" type="tel" autocomplete="tel" /><small class="field-error"></small></div>
-            <div class="field"><label for="make">Car make</label><input id="make" type="text" placeholder="e.g. Toyota" /><small class="field-error"></small></div>
-            <div class="field"><label for="model">Model</label><input id="model" type="text" placeholder="e.g. Camry" /><small class="field-error"></small></div>
-            <div class="field"><label for="year">Year</label><input id="year" type="number" min="1990" max="2027" placeholder="e.g. 2019" /><small class="field-error"></small></div>
             <div class="field">
-                <label for="service">Service needed</label>
-                <select id="service">
+                <label asp-for="Name"></label>
+                <input asp-for="Name" autocomplete="name" />
+                <span asp-validation-for="Name" class="field-hint"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Phone"></label>
+                <input asp-for="Phone" type="tel" autocomplete="tel" />
+                <span asp-validation-for="Phone" class="field-hint"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Make"></label>
+                <input asp-for="Make" placeholder="e.g. Toyota" />
+                <span asp-validation-for="Make" class="field-hint"></span>
+            </div>
+            <div class="field">
+                <label asp-for="CarModel"></label>
+                <input asp-for="CarModel" placeholder="e.g. Camry" />
+                <span asp-validation-for="CarModel" class="field-hint"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Year"></label>
+                <input asp-for="Year" type="number" min="1990" max="2027" placeholder="e.g. 2019" />
+                <span asp-validation-for="Year" class="field-hint"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Service"></label>
+                <select asp-for="Service">
                     <option value="">Choose a service</option>
                     <option value="oil">Oil change</option>
                     <option value="brakes">Brake service</option>
@@ -29,30 +52,32 @@
                     <option value="inspection">General inspection</option>
                     <option value="other">Other</option>
                 </select>
-                <small class="field-error"></small>
+                <span asp-validation-for="Service" class="field-hint"></span>
             </div>
             <div class="field">
-                <label for="workshop">Workshop</label>
-                <select id="workshop">
+                <label asp-for="WorkshopName"></label>
+                <select asp-for="WorkshopName">
                     <option value="">Choose a workshop</option>
-                    <option>Al-Amal Auto Care</option>
-                    <option>Red Sea Garage</option>
-                    <option>Gulf Motors Service</option>
-                    <option>Quick Fix Workshop</option>
-                    <option>Al-Naeem Auto Center</option>
+                    @foreach (var workshopName in Model.WorkshopNames)
+                    {
+                        <option value="@workshopName">@workshopName</option>
+                    }
                 </select>
-                <small class="field-error"></small>
+                <span asp-validation-for="WorkshopName" class="field-hint"></span>
             </div>
-            <div class="field full"><label for="details">Describe the problem (optional)</label><textarea id="details" placeholder="For example: grinding noise when braking at low speed."></textarea></div>
+            <div class="field full">
+                <label asp-for="Details"></label>
+                <textarea asp-for="Details" placeholder="For example: grinding noise when braking at low speed."></textarea>
+                <span asp-validation-for="Details" class="field-hint"></span>
+            </div>
         </div>
         <div class="management-actions">
             <button type="submit" class="btn">Preview quote request</button>
             <a class="btn btn-light" asp-action="Find">Compare workshops first</a>
         </div>
-        <p class="notice" id="notice" role="status"></p>
+        @if (ViewData["SubmissionMessage"] is string message)
+        {
+            <p class="notice show" role="status">@message</p>
+        }
     </form>
 </main>
-
-@section Scripts {
-    <script src="~/js/quote.js" asp-append-version="true"></script>
-}

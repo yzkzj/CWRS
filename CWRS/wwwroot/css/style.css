@@ -658,6 +658,35 @@ button.btn-light { border: 2px solid #1e6edc; }
     grid-column: 1 / -1;
 }
 
+.find-search-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.search-state {
+    margin: 8px 0;
+    color: #496080;
+    font-size: 0.88rem;
+}
+
+.workshop-result h2 {
+    margin: 0 0 6px;
+    color: #12306b;
+    font-size: 1.15rem;
+}
+
+.workshop-result p {
+    margin: 8px 0;
+    color: #496080;
+    line-height: 1.5;
+}
+
+.workshop-result .workshop-phone {
+    font-weight: bold;
+}
+
 .parts-filter {
     grid-column: 1 / -1;
     display: flex;
@@ -727,6 +756,11 @@ button.btn-light { border: 2px solid #1e6edc; }
 @media (max-width: 700px) {
     .find-filter-panel {
         grid-template-columns: 1fr;
+    }
+
+    .find-search-actions .btn {
+        flex: 1;
+        text-align: center;
     }
 
     .find-workshop-page .back-link {

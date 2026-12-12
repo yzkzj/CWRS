@@ -1,3 +1,5 @@
+@model CWRS.Models.WorkshopSearchViewModel
+
 @{
     ViewData["Title"] = "Find a Workshop";
 }
@@ -6,66 +8,67 @@
     <a class="back-link" asp-action="Index"><span aria-hidden="true">&larr;</span> Back to Services</a>
     <section class="find-heading">
         <h1>Find a Workshop</h1>
-        <p>Choose the service you need and compare price, repair time and parts availability across workshops.</p>
+        <p>Search workshops saved in the database by name or area, then view, update, or remove a listing.</p>
     </section>
 
-    <section class="find-filter-panel" aria-label="Workshop filters">
+    <form asp-action="Find" method="get" class="find-filter-panel">
         <div class="field search-field">
-            <label for="search">Workshop name or area</label>
-            <input id="search" type="search" placeholder="e.g. Quick Fix or Al-Safa" autocomplete="off" />
+            <label for="searchString">Workshop name or area</label>
+            <input id="searchString" name="searchString" type="search" value="@Model.SearchString"
+                   placeholder="Enter a workshop name or location" />
         </div>
-        <div class="field">
-            <label for="service">Service</label>
-            <select id="service">
-                <option value="oil">Oil change</option>
-                <option value="brakes">Brake service</option>
-                <option value="tires">Tire replacement</option>
-                <option value="ac">A/C repair</option>
-                <option value="battery">Battery replacement</option>
-                <option value="inspection">General inspection</option>
-            </select>
+        <div class="find-search-actions">
+            <button type="submit" class="btn">Search workshops</button>
+            <a asp-action="Find" class="btn btn-light">Clear search</a>
         </div>
-        <div class="field">
-            <label for="area">Area</label>
-            <select id="area">
-                <option value="">All areas</option>
-                <option>Al-Rawdah</option>
-                <option>Al-Safa</option>
-                <option>Al-Hamra</option>
-                <option>Al-Salamah</option>
-                <option>Al-Naeem</option>
-            </select>
-        </div>
-        <div class="field">
-            <label for="sort">Sort by</label>
-            <select id="sort">
-                <option value="price">Lowest price</option>
-                <option value="time">Shortest repair time</option>
-                <option value="rating">Highest rating</option>
-            </select>
-        </div>
-        <label class="parts-filter" for="partsOnly">
-            <input type="checkbox" id="partsOnly" />
-            Only workshops with parts in stock
-        </label>
-    </section>
+    </form>
 
     <div class="results-bar">
-        <span id="count" aria-live="polite"></span>
+        <span>@Model.Workshops.Count @(Model.Workshops.Count == 1 ? "workshop" : "workshops") found</span>
+        <a class="btn" asp-action="Create">Add a workshop</a>
     </div>
 
-    <section class="comparison-panel" id="comparisonPanel" aria-labelledby="comparisonTitle" hidden>
-        <div class="comparison-heading">
-            <h2 id="comparisonTitle">Workshop comparison</h2>
-            <button class="btn btn-light" id="clearComparison" type="button">Clear selection</button>
-        </div>
-        <p class="comparison-status" id="comparisonStatus" aria-live="polite"></p>
-        <div class="comparison-table-wrap" id="comparisonTable"></div>
+    @if (TempData["FormMessage"] is string message)
+    {
+        <p class="form-notice" role="status">@message</p>
+    }
+    @if (Model.SessionSearchString is string sessionSearch)
+    {
+        <p class="search-state">Session remembers: <strong>@sessionSearch</strong></p>
+    }
+    @if (Model.CookieSearchString is string cookieSearch)
+    {
+        <p class="search-state">Cookie remembers: <strong>@cookieSearch</strong></p>
+    }
+
+    <section class="workshop-list" aria-label="Database workshop results">
+        @if (Model.Workshops.Count == 0)
+        {
+            <div class="empty">
+                <p>No workshops match this search.</p>
+                <a class="service-card-link" asp-action="Create">Add the first workshop</a>
+            </div>
+        }
+        else
+        {
+            @foreach (var workshop in Model.Workshops)
+            {
+                <article class="w-card">
+                    <div class="workshop-result">
+                        <h2>@workshop.Name</h2>
+                        <p class="w-meta">@workshop.Location</p>
+                        <p>@workshop.Description</p>
+                        <p class="workshop-phone">@workshop.Phone</p>
+                    </div>
+                    <div class="w-actions">
+                        <a class="btn" asp-action="Quote" asp-route-workshop="@workshop.Name">Request a quote</a>
+                        <a class="btn btn-light" asp-action="Appointment" asp-route-workshop="@workshop.Name">Book appointment</a>
+                        <a class="btn btn-light" asp-action="Details" asp-route-id="@workshop.Id">Details</a>
+                        <a class="btn btn-light" asp-action="Edit" asp-route-id="@workshop.Id">Edit</a>
+                        <a class="btn btn-light" asp-action="Delete" asp-route-id="@workshop.Id">Delete</a>
+                    </div>
+                </article>
+            }
+        }
     </section>
-
-    <section class="workshop-list" id="list" aria-live="polite"></section>
 </main>
-
-@section Scripts {
-    <script src="~/js/find-workshop.js" asp-append-version="true"></script>
-}

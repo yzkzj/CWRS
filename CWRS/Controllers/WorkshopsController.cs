@@ -19,46 +19,138 @@ namespace CWRS.Controllers
         }
 
         // GET: Workshops
-        public async Task<IActionResult> Index(string? searchString)
+        public IActionResult Index()
         {
-            var workshops = from w in _context.Workshop
-                            select w;
+            return View();
+        }
 
-            if (!string.IsNullOrWhiteSpace(searchString))
+        [HttpGet]
+        public async Task<IActionResult> Find(string? searchString)
+        {
+            var workshops = _context.Workshop.AsNoTracking();
+            var normalizedSearch = searchString?.Trim();
+
+            if (!string.IsNullOrEmpty(normalizedSearch))
             {
-                workshops = workshops.Where(w =>
-                    w.Name.Contains(searchString) ||
-                    w.Location.Contains(searchString));
+                workshops = workshops.Where(workshop =>
+                    workshop.Name.Contains(normalizedSearch) ||
+                    workshop.Location.Contains(normalizedSearch));
 
-                HttpContext.Session.SetString("SearchString", searchString);
-                Response.Cookies.Append("SearchString", searchString);
+                HttpContext.Session.SetString("SearchString", normalizedSearch);
+                Response.Cookies.Append("SearchString", normalizedSearch, new CookieOptions
+                {
+                    HttpOnly = true,
+                    IsEssential = true,
+                    SameSite = SameSiteMode.Lax,
+                    Secure = Request.IsHttps,
+                    Expires = DateTimeOffset.UtcNow.AddDays(30)
+                });
             }
 
-            ViewData["CurrentFilter"] = searchString;
-            ViewData["SessionSearchString"] = HttpContext.Session.GetString("SearchString");
-            ViewData["CookieSearchString"] =
-                !string.IsNullOrWhiteSpace(searchString)
-                    ? searchString
-                    : Request.Cookies["SearchString"];
-            return View(await workshops.ToListAsync());
+            var model = new WorkshopSearchViewModel
+            {
+                Workshops = await workshops.OrderBy(workshop => workshop.Name).ToListAsync(),
+                SearchString = normalizedSearch,
+                SessionSearchString = HttpContext.Session.GetString("SearchString"),
+                CookieSearchString = !string.IsNullOrEmpty(normalizedSearch)
+                    ? normalizedSearch
+                    : Request.Cookies["SearchString"]
+            };
+            return View(model);
         }
 
         [HttpGet]
-        public IActionResult Find()
+        public async Task<IActionResult> Quote(string? workshop, string? service)
         {
-            return View();
+            var model = new QuoteRequestViewModel
+            {
+                WorkshopName = workshop ?? string.Empty,
+                Service = service ?? string.Empty,
+                WorkshopNames = await GetWorkshopNamesAsync()
+            };
+            return View(model);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Quote(QuoteRequestViewModel model)
+        {
+            if (!await WorkshopNameExistsAsync(model.WorkshopName))
+            {
+                ModelState.AddModelError(nameof(model.WorkshopName), "Choose a workshop from the list.");
+            }
+
+            model.WorkshopNames = await GetWorkshopNamesAsync();
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+
+            ViewData["SubmissionMessage"] =
+                $"Quote preview prepared for {model.WorkshopName}. This demo does not send or save requests.";
+            return View(model);
         }
 
         [HttpGet]
-        public IActionResult Quote()
+        public async Task<IActionResult> Appointment(string? workshop, string? service)
         {
-            return View();
+            var model = new AppointmentRequestViewModel
+            {
+                WorkshopName = workshop ?? string.Empty,
+                Service = service ?? string.Empty,
+                WorkshopNames = await GetWorkshopNamesAsync()
+            };
+            return View(model);
         }
 
-        [HttpGet]
-        public IActionResult Appointment()
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Appointment(AppointmentRequestViewModel model)
         {
-            return View();
+            if (!await WorkshopNameExistsAsync(model.WorkshopName))
+            {
+                ModelState.AddModelError(nameof(model.WorkshopName), "Choose a workshop from the list.");
+            }
+
+            if (model.PreferredDate is DateTime preferredDate)
+            {
+                var day = preferredDate.Date;
+                if (day < DateTime.Today)
+                {
+                    ModelState.AddModelError(nameof(model.PreferredDate), "The date cannot be in the past.");
+                }
+                else if (day > DateTime.Today.AddDays(60))
+                {
+                    ModelState.AddModelError(nameof(model.PreferredDate), "Bookings are available up to 60 days ahead.");
+                }
+
+                if (day.DayOfWeek == DayOfWeek.Friday)
+                {
+                    ModelState.AddModelError(nameof(model.PreferredDate), "Workshops are closed on Fridays.");
+                }
+            }
+
+            if (model.TimeSlot is int timeSlot &&
+                (timeSlot == 12 || timeSlot < 8 || timeSlot > 16))
+            {
+                ModelState.AddModelError(nameof(model.TimeSlot), "Choose an available time slot.");
+            }
+            else if (model.TimeSlot is int selectedHour &&
+                     model.PreferredDate?.Date == DateTime.Today &&
+                     selectedHour <= DateTime.Now.Hour)
+            {
+                ModelState.AddModelError(nameof(model.TimeSlot), "Choose a time that has not passed.");
+            }
+
+            model.WorkshopNames = await GetWorkshopNamesAsync();
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+
+            ViewData["SubmissionMessage"] =
+                $"Appointment preview prepared for {model.WorkshopName}. This demo does not send or save bookings.";
+            return View(model);
         }
 
         // GET: Workshops/Details/5
@@ -96,7 +188,8 @@ namespace CWRS.Controllers
             {
                 _context.Add(workshop);
                 await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
+                TempData["FormMessage"] = "Workshop created.";
+                return RedirectToAction(nameof(Find));
             }
             return View(workshop);
         }
@@ -147,7 +240,8 @@ namespace CWRS.Controllers
                         throw;
                     }
                 }
-                return RedirectToAction(nameof(Index));
+                TempData["FormMessage"] = "Workshop updated.";
+                return RedirectToAction(nameof(Find));
             }
             return View(workshop);
         }
@@ -176,13 +270,29 @@ namespace CWRS.Controllers
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var workshop = await _context.Workshop.FindAsync(id);
-            if (workshop != null)
+            if (workshop == null)
             {
-                _context.Workshop.Remove(workshop);
+                return NotFound();
             }
 
+            _context.Workshop.Remove(workshop);
             await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
+            TempData["FormMessage"] = "Workshop deleted.";
+            return RedirectToAction(nameof(Find));
+        }
+
+        private Task<List<string>> GetWorkshopNamesAsync()
+        {
+            return _context.Workshop
+                .AsNoTracking()
+                .OrderBy(workshop => workshop.Name)
+                .Select(workshop => workshop.Name)
+                .ToListAsync();
+        }
+
+        private Task<bool> WorkshopNameExistsAsync(string workshopName)
+        {
+            return _context.Workshop.AnyAsync(workshop => workshop.Name == workshopName);
         }
 
         private bool WorkshopExists(int id)
