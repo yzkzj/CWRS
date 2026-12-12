@@ -622,37 +622,20 @@ button.btn-light { border: 2px solid #1e6edc; }
 }
 
 .find-workshop-page {
-    max-width: 820px;
+    max-width: 960px;
     margin: 0 auto;
     padding: 32px 20px 36px;
 }
 
-body.find-page header {
-    padding: 2px 16px 4px;
-}
-
-body.find-page .site-nav {
-    padding: 10px 16px;
-}
-
-body.find-page .site-link {
-    padding: 8px 16px;
-    font-size: 14px;
-}
-
-.find-workshop-page .back-link {
-    margin-bottom: 12px;
-}
-
 .find-heading {
-    margin: 18px 0 12px;
+    margin: 18px 0 22px;
     text-align: center;
 }
 
 .find-heading h1 {
-    margin: 0 0 4px;
+    margin: 0 0 8px;
     color: #12306b;
-    font-size: 1.75rem;
+    font-size: 1.9rem;
 }
 
 .find-heading p {
@@ -664,16 +647,11 @@ body.find-page .site-link {
     display: grid;
     grid-template-columns: 2fr repeat(3, 1fr);
     align-items: end;
-    gap: 10px;
-    padding: 16px;
+    gap: 12px;
+    padding: 20px;
     border-radius: 12px;
     background: #fff;
     box-shadow: 0 7px 18px rgba(30, 70, 130, 0.11);
-}
-
-.find-filter-panel .search-field input {
-    padding: 7px 10px;
-    font-size: 14px;
 }
 
 .find-filter-panel .search-field {
@@ -685,51 +663,6 @@ body.find-page .site-link {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
-}
-
-.find-search-actions .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    box-sizing: border-box;
-    min-height: 40px;
-    padding: 10px 20px;
-    font-size: 14px;
-}
-
-.find-search-actions .btn:not(.btn-light) {
-    padding-top: 12px;
-    padding-bottom: 12px;
-}
-
-.find-workshop-page .results-bar {
-    margin: 24px 0 10px;
-}
-
-.find-workshop-page .results-bar .btn {
-    box-sizing: border-box;
-    min-height: 36px;
-    padding: 10px 20px;
-    font-size: 14px;
-}
-
-.find-workshop-page .w-card {
-    padding: 17px;
-}
-
-.find-workshop-page .w-actions {
-    gap: 6px;
-}
-
-.find-workshop-page .w-actions .btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-sizing: border-box;
-    width: 154px;
-    height: 36px;
-    padding: 0 12px;
-    font-size: 14px;
 }
 
 .search-state {
@@ -832,19 +765,6 @@ body.find-page .site-link {
 
     .find-workshop-page .back-link {
         margin-bottom: 12px;
-    }
-}
-
-@media (max-width: 600px) {
-    .find-workshop-page .w-actions {
-        flex-wrap: wrap;
-    }
-
-    .find-workshop-page .w-actions .btn {
-        width: auto;
-        flex: 1 1 140px;
-        min-width: 0;
-        padding: 0 6px;
     }
 }
 
