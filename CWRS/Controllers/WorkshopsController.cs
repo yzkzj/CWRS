@@ -19,9 +19,28 @@ namespace CWRS.Controllers
         }
 
         // GET: Workshops
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(string? searchString)
         {
-            return View(await _context.Workshop.ToListAsync());
+            var workshops = from w in _context.Workshop
+                            select w;
+
+            if (!string.IsNullOrWhiteSpace(searchString))
+            {
+                workshops = workshops.Where(w =>
+                    w.Name.Contains(searchString) ||
+                    w.Location.Contains(searchString));
+
+                HttpContext.Session.SetString("SearchString", searchString);
+                Response.Cookies.Append("SearchString", searchString);
+            }
+
+            ViewData["CurrentFilter"] = searchString;
+            ViewData["SessionSearchString"] = HttpContext.Session.GetString("SearchString");
+            ViewData["CookieSearchString"] =
+                !string.IsNullOrWhiteSpace(searchString)
+                    ? searchString
+                    : Request.Cookies["SearchString"];
+            return View(await workshops.ToListAsync());
         }
 
         // GET: Workshops/Details/5

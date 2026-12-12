@@ -1,0 +1,42 @@
+@model CWRS.Models.LoginViewModel
+
+@{
+    ViewData["Title"] = "Login";
+}
+
+<main class="auth-main auth-split">
+    <section class="auth-brand">
+        <p class="eyebrow">Car Workshop and Repair Services</p>
+        <h2>Welcome back</h2>
+        <p>Use this demo form to try the account page experience.</p>
+    </section>
+    <section class="auth-card">
+        <p class="eyebrow">Account access</p>
+        <h2 class="page-title">Login</h2>
+        <p class="page-intro">Enter your email and password to submit the form.</p>
+        @if (TempData["FormMessage"] is string message)
+        {
+            <p class="form-notice" role="status">@message</p>
+        }
+        @if (ViewData["AccountName"] is string accountName)
+        {
+            <p class="form-notice">Session value: @accountName</p>
+        }
+        <form asp-action="Login" method="post">
+            <div asp-validation-summary="ModelOnly" class="form-notice" role="alert"></div>
+            <div class="field">
+                <label asp-for="Email"></label>
+                <input asp-for="Email" autocomplete="username" />
+                <span asp-validation-for="Email" class="field-hint"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Password"></label>
+                <input asp-for="Password" autocomplete="current-password" />
+                <span asp-validation-for="Password" class="field-hint"></span>
+            </div>
+            <button type="submit" class="btn auth-submit">Login</button>
+        </form>
+        <p class="auth-switch">New here? <a asp-action="Signup">Create an account</a></p>
+        <p class="demo-note">This demo does not verify accounts or store passwords. Only the email is kept in the current session.</p>
+    </section>
+</main>
