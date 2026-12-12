@@ -17,10 +17,20 @@
            aria-current="@(ViewContext.RouteData.Values["action"]?.ToString() == "Privacy" ? "page" : null)">About Us</a>
         <a class="site-link" asp-controller="Workshops" asp-action="Index"
            aria-current="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Workshops" ? "page" : null)">Services</a>
-        <a class="site-link" asp-controller="Account" asp-action="Login"
-           aria-current="@(ViewContext.RouteData.Values["action"]?.ToString() == "Login" ? "page" : null)">Login</a>
-        <a class="site-link" asp-controller="Account" asp-action="Signup"
-           aria-current="@(ViewContext.RouteData.Values["action"]?.ToString() == "Signup" ? "page" : null)">Sign Up</a>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <span class="nav-account">@User.Identity.Name</span>
+            <form class="nav-logout-form" asp-controller="Account" asp-action="Logout" method="post">
+                <button class="site-link" type="submit">Log out</button>
+            </form>
+        }
+        else
+        {
+            <a class="site-link" asp-controller="Account" asp-action="Login"
+               aria-current="@(ViewContext.RouteData.Values["action"]?.ToString() == "Login" ? "page" : null)">Login</a>
+            <a class="site-link" asp-controller="Account" asp-action="Signup"
+               aria-current="@(ViewContext.RouteData.Values["action"]?.ToString() == "Signup" ? "page" : null)">Sign Up</a>
+        }
     </nav>
 
     @RenderBody()

@@ -181,6 +181,23 @@ button.btn-light { border: 2px solid #1e6edc; }
     transition: background-color 140ms ease, color 140ms ease;
 }
 
+.nav-logout-form {
+    margin: 0;
+}
+
+.nav-logout-form .site-link {
+    border: 0;
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+}
+
+.nav-account {
+    padding: 9px 10px;
+    color: #fff;
+    font-size: 0.9rem;
+}
+
 .site-link:hover,
 .site-link[aria-current="page"] {
     background: #fff;

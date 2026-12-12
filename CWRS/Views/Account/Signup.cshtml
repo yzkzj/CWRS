@@ -19,15 +19,8 @@
     <section class="auth-card">
         <h2 class="page-title">Sign up</h2>
         <p class="page-intro">It only takes a moment to get started.</p>
-        @if (TempData["FormMessage"] is string message)
-        {
-            <p class="form-notice" role="status">@message</p>
-        }
-        @if (ViewData["AccountName"] is string accountName)
-        {
-            <p class="form-notice">Session value: @accountName</p>
-        }
         <form asp-action="Signup" method="post">
+            <input asp-for="ReturnUrl" type="hidden" />
             <div asp-validation-summary="ModelOnly" class="form-notice" role="alert"></div>
             <div class="field">
                 <label asp-for="Name"></label>
@@ -53,6 +46,6 @@
             <button type="submit" class="btn auth-submit">Create account</button>
         </form>
         <p class="auth-switch">Already registered? <a asp-action="Login">Login</a></p>
-        <p class="demo-note">This demo does not create accounts or store passwords. Only your name is kept in the current session.</p>
+        <p class="demo-note">Your account is stored securely and your password is never saved as plain text.</p>
     </section>
 </main>
