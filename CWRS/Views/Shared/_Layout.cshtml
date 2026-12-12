@@ -1,4 +1,13 @@
-﻿<!DOCTYPE html>
+﻿@{
+    var controllerName = ViewContext.RouteData.Values["controller"]?.ToString();
+    var actionName = ViewContext.RouteData.Values["action"]?.ToString();
+    var bodyClass = controllerName == "Account"
+        ? "account-page"
+        : controllerName == "Workshops" && actionName == "Find"
+            ? "find-page"
+            : null;
+}
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -6,7 +15,7 @@
     <title>@ViewData["Title"] | Car Workshop and Repair Services</title>
     <link rel="stylesheet" href="~/css/style.css" asp-append-version="true" />
 </head>
-<body class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Account" ? "account-page" : null)">
+<body class="@bodyClass">
     <header>
         <h1>Car Workshop and Repair Services</h1>
     </header>
